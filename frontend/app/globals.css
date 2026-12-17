@@ -1,0 +1,52 @@
+@import './fonts.css';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--leading-body);
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+  /* Indic scripts have tall ascenders and stacked marks: give them more air. */
+  :lang(hi), :lang(mr), :lang(ml), :lang(ta), :lang(bn), :lang(te) {
+    line-height: var(--leading-indic);
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  ::selection { background: var(--accent-soft); color: var(--text); }
+  dialog::backdrop { background: var(--scrim); }
+}
+
+/* Motion is subtle, and removed when the user asks for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced colors (Windows high contrast): keep borders visible. */
+@media (forced-colors: active) {
+  .forced-border { border: 1px solid CanvasText; }
+}

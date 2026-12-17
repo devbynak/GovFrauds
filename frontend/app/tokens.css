@@ -1,0 +1,221 @@
+/*
+ * Design tokens. Single source of truth for color, space, radius, shadow and type.
+ * The typed mirror lives in lib/theme.ts and a test keeps the two in sync.
+ * Dark mode: follows the OS by default; [data-theme="dark"|"light"] on <html> overrides
+ * for the current page view only (never persisted, see CLAUDE.md rule 1).
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-2: #f2efe8;
+  --border: #d9d3c7;
+  --border-strong: #8d8779;
+  --text: #1c2220;
+  --text-muted: #4f5b57;
+  --scrim: rgba(18, 22, 21, 0.55);
+
+  /* One accent */
+  --accent: #0b6b66;
+  --accent-hover: #09564f;
+  --accent-soft: #dcefec;
+  --on-accent: #ffffff;
+  --focus: #0b6b66;
+
+  /* Status (always paired with an icon and words) */
+  --success: #1d6a3a;
+  --success-soft: #e0f1e6;
+  --warning: #7a4e00;
+  --warning-soft: #f8ecd0;
+  --danger: #b3261e;
+  --danger-soft: #fbe3e0;
+  --info: #1f5f99;
+  --info-soft: #dfecf8;
+
+  /*
+   * Severity ramp: luminance falls as severity rises, so it reads in greyscale and under
+   * colour-vision deficiency. It is also always paired with a shape and a word.
+   */
+  --sev-1: #a8cbe8;
+  --sev-2: #6f93d8;
+  --sev-3: #7b4fb0;
+  --sev-4: #4a1a5c;
+  --on-sev-1: #10222f;
+  --on-sev-2: #0c1626;
+  --on-sev-3: #ffffff;
+  --on-sev-4: #ffffff;
+
+  /* Chart categorical hues, cvd-safe (Okabe-Ito derived), used with patterns */
+  --chart-1: #0b6b66;
+  --chart-2: #d55e00;
+  --chart-3: #3a6fb0;
+  --chart-4: #8a6d00;
+  --chart-5: #a0407c;
+  --chart-grid: #e4dfd4;
+
+  /* Spacing: 4px base, 8px rhythm */
+  --space-0: 0px;
+  --space-px: 1px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow: soft and low, never dramatic */
+  --shadow-sm: 0 1px 2px rgba(28, 34, 32, 0.08);
+  --shadow-md: 0 4px 14px rgba(28, 34, 32, 0.1);
+  --shadow-lg: 0 14px 40px rgba(28, 34, 32, 0.16);
+
+  /* Type scale. Base is 17px for comfortable Indic script reading. */
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-base: 1.0625rem;
+  --font-size-lg: 1.1875rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: 3rem;
+  --font-size-5xl: 3.75rem;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+  --leading-indic: 1.85;
+
+  --font-sans: 'Noto Sans Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Malayalam Variable',
+    'Noto Sans Tamil Variable', 'Noto Sans Bengali Variable', 'Noto Sans Telugu Variable', system-ui,
+    sans-serif;
+  --font-serif: 'Fraunces Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Malayalam Variable',
+    'Noto Sans Tamil Variable', 'Noto Sans Bengali Variable', 'Noto Sans Telugu Variable', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Layout */
+  --container: 72rem;
+  --tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #101514;
+    --surface: #171d1b;
+    --surface-2: #1f2725;
+    --border: #2f3a37;
+    --border-strong: #7d8a85;
+    --text: #edf1ef;
+    --text-muted: #a9b5b0;
+    --scrim: rgba(0, 0, 0, 0.65);
+
+    --accent: #5fc9c0;
+    --accent-hover: #80d8d0;
+    --accent-soft: #14312f;
+    --on-accent: #06201e;
+    --focus: #8fe0d8;
+
+    --success: #6fcf92;
+    --success-soft: #14301f;
+    --warning: #e7b44f;
+    --warning-soft: #33280e;
+    --danger: #ff8f86;
+    --danger-soft: #3a1a17;
+    --info: #86bdf0;
+    --info-soft: #14263a;
+
+    --sev-1: #3d5f80;
+    --sev-2: #6f93d8;
+    --sev-3: #b190e0;
+    --sev-4: #efc9fa;
+    --on-sev-1: #ffffff;
+    --on-sev-2: #0c1626;
+    --on-sev-3: #1a0f2a;
+    --on-sev-4: #2a0f35;
+
+    --chart-1: #5fc9c0;
+    --chart-2: #f0873a;
+    --chart-3: #7fb2f0;
+    --chart-4: #e0c34d;
+    --chart-5: #e08cc0;
+    --chart-grid: #2a3431;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101514;
+  --surface: #171d1b;
+  --surface-2: #1f2725;
+  --border: #2f3a37;
+  --border-strong: #7d8a85;
+  --text: #edf1ef;
+  --text-muted: #a9b5b0;
+  --scrim: rgba(0, 0, 0, 0.65);
+
+  --accent: #5fc9c0;
+  --accent-hover: #80d8d0;
+  --accent-soft: #14312f;
+  --on-accent: #06201e;
+  --focus: #8fe0d8;
+
+  --success: #6fcf92;
+  --success-soft: #14301f;
+  --warning: #e7b44f;
+  --warning-soft: #33280e;
+  --danger: #ff8f86;
+  --danger-soft: #3a1a17;
+  --info: #86bdf0;
+  --info-soft: #14263a;
+
+  --sev-1: #3d5f80;
+  --sev-2: #6f93d8;
+  --sev-3: #b190e0;
+  --sev-4: #efc9fa;
+  --on-sev-1: #ffffff;
+  --on-sev-2: #0c1626;
+  --on-sev-3: #1a0f2a;
+  --on-sev-4: #2a0f35;
+
+  --chart-1: #5fc9c0;
+  --chart-2: #f0873a;
+  --chart-3: #7fb2f0;
+  --chart-4: #e0c34d;
+  --chart-5: #e08cc0;
+  --chart-grid: #2a3431;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-size-3xl: 2.75rem;
+    --font-size-4xl: 3.75rem;
+    --font-size-5xl: 4.75rem;
+  }
+}
