@@ -21,6 +21,6 @@ Example: 40 reports a day, 12 minutes each, 20 percent need two reviewers, 270 p
 
 `GET /api/backlog` returns `normal`, `busy` or `paused`. The public banner text comes from that state. With nobody on duty the state is `busy`. The public text never states a number of hours or days (rule 7). `REVIEW_TARGET_DAYS` is internal only.
 
-## Open decision
+## Decision
 
-Submission time is stored at day precision (rule 2), so review age is counted in whole days, not the 72 hour timers in the brief. Confirm this is acceptable, or accept a finer time stored only until decision.
+Confirmed: submission time is stored at day precision only (rule 2), so review age is counted in whole days. There are no 72 hour timers.

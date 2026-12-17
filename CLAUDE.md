@@ -44,7 +44,7 @@ Working notes for this repository. Keep this file current as phases land.
 - Phase D (backend): partly built. Express app with zod validation, in-memory store (`backend/src/store/memory.js`), submit returning 204 with no body, hourly salted in-memory rate limits, pause switch, staged rollout (`ENABLED_STATES`, `ENABLED_OFFICE_TYPES`), duplicate clustering that flags only, invite-only desk auth (magic link plus TOTP, server roles), two-reviewer approval, raw text deleted on decision, hash-chained audit, backlog state, helmet and locked CORS. NOT built: Postgres store (schema in `backend/db/schema.sql`), image upload, EXIF stripping, antivirus, object storage and signed URLs, partner and journalist exports and API keys, encrypted columns. Those need provider accounts or decisions.
 - Phases E to H: docs and config only (threat model, deploy, launch, incident and takedown, partners, safety card, CI workflow, fly.toml). NOT built: next-intl translations, Playwright E2E, visual regression, axe runs, Lighthouse, Postgres store, real deployment, onion mirror. See `docs/LAUNCH.md` for the open list.
 - Note: the brief described an existing app with `frontend/components` and `frontend/lib`. The repository only held a bare scaffold, so everything is built from scratch and there was no dossier illustration to remove.
-- Open decision 1: submission time at day precision versus the 72-hour review timers (rule 2 versus Phase D).
+- Decision 1 (confirmed): submission time stays at day precision. Review age is counted in whole days. No 72-hour timers.
 - Open decision 2: hosting request logs and backup retention versus rules 2 and "raw text deleted on decision".
 
 ## Commands
