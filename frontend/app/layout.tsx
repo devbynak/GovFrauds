@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import './globals.css';
-import { brand } from '@/lib/brand';
-import { Logo } from '@/components/ui/Logo';
 import { PrototypeBanner } from '@/components/ui/PrototypeBanner';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ToastProvider } from '@/components/ui/Toast';
+import { SampleBanner } from '@/components/site/SampleBanner';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { brand } from '@/lib/brand';
+import { siteUrl } from '@/lib/config';
+import { navGroup, navLabel } from '@/lib/site';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: brand.name, template: `%s | ${brand.name}` },
   description: `${brand.tagline} Reports are allegations, not findings.`,
+  applicationName: brand.name,
+  referrer: 'no-referrer',
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
@@ -22,6 +28,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const headerItems = navGroup('main').map((r) => ({ href: r.path, label: navLabel[r.path] }));
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -30,19 +38,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <PrototypeBanner />
-        <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex max-w-container items-center justify-between gap-4 px-4 py-3 md:px-6">
-            <Link href="/" aria-label={`${brand.name} home`} className="rounded-md no-underline">
-              <Logo />
-            </Link>
-            <ThemeToggle />
-          </div>
-        </header>
+        <SampleBanner />
+        <SiteHeader items={headerItems} />
         <ToastProvider>
-          <main id="main" tabIndex={-1} className="mx-auto max-w-container px-4 py-8 md:px-6 md:py-12">
+          <main id="main" tabIndex={-1} className="mx-auto max-w-container px-4 py-8 outline-none md:px-6 md:py-12">
             {children}
           </main>
         </ToastProvider>
+        <SiteFooter />
       </body>
     </html>
   );

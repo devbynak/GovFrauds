@@ -28,12 +28,18 @@ Working notes for this repository. Keep this file current as phases land.
 - Fonts are self-hosted through `@fontsource` packages imported in `app/fonts.css`. Never add a Google Fonts or other third-party request.
 - Severity is never colour alone: always the colour, a shape and the word (`SeverityBadge`). Charts always carry a pattern, direct value labels and a data table (`BarChart`).
 - Anything that is sample data uses `SampleDataLabel` or `ChartFrame sample`.
+- Static public routes are registered once in `frontend/lib/site.ts`. Nav, footer, sitemap and tests read it. Add a page there first, then add its `page.tsx` and use `metaFor('/path')` for metadata (canonical, OpenGraph, Twitter).
+- Pages that show report data set `data: true` in the registry. They are noindex and left out of the sitemap while `DEMO_DATA` is on. Dynamic pages (`/reports/[ref]`, `/offices/[slug]`, `/states/[slug]`) set `index: !demoData`.
+- Sample data lives only in `frontend/lib/sample.ts` and is read through `publishedReports()`. With `DEMO_DATA=false` it returns nothing and the banner is gone.
+- Do not invent facts. Anything unconfirmed (team, funding, governance, partners, grievance officer, press contact) is shown as "Pending". Legal pages carry `DraftNotice`.
+- Do not state a review time or any promise the system cannot keep (rule 7). `lib/site.test.ts` scans for this, for em dashes, browser storage and third-party URLs.
 - The product name and logo come from `frontend/lib/brand.ts` (`ACTIVE_BRAND`). Do not hardcode the name in components or copy.
 
 ## Phase log
 
 - Decisions (confirmed): database Neon, frontend Vercel, API Fly. Languages complete at launch: English, Hindi, Malayalam (Tamil, Bengali, Telugu, Marathi scaffolded). Pilot scope for Stage 2: one office type, nationwide (office type still to be chosen). Brand direction: "something new", so the quiet harbor look below was chosen; revisit if it is not right.
-- Phase A (design system and brand): built. Tokens, light and dark, self-hosted Indic fonts, 22 UI components, `/styleguide`, brand config with five shortlisted names in `docs/NAMES.md`. Waiting for the user's "continue".
+- Phase A (design system and brand): built. Tokens, light and dark, self-hosted Indic fonts, 22 UI components, `/styleguide`, brand config with five shortlisted names in `docs/NAMES.md`. Done and pushed.
+- Phase B (information architecture): built. 20 routes with a shared header, footer, Leave quickly button, sample-data banner, sitemap, robots, canonical and social metadata, OpenGraph image, 404 and error pages, X-Robots-Tag on `/desk` and `/styleguide`. Page bodies for `/`, `/report`, `/reports`, `/map`, `/dashboard` are placeholders until Phase C. Content pages (how it works, safety, FAQ, trust, about, press, legal) are drafted. Waiting for the user's "continue".
 - Note: the brief described an existing app with `frontend/components` and `frontend/lib`. The repository only held a bare scaffold, so everything is built from scratch and there was no dossier illustration to remove.
 - Open decision 1: submission time at day precision versus the 72-hour review timers (rule 2 versus Phase D).
 - Open decision 2: hosting request logs and backup retention versus rules 2 and "raw text deleted on decision".

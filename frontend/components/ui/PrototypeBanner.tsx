@@ -4,8 +4,9 @@ import { SHOW_PROTOTYPE_BANNER } from '@/lib/brand';
 export function PrototypeBanner() {
   if (!SHOW_PROTOTYPE_BANNER) return null;
   return (
-    <div className="border-b border-warning bg-warning-soft px-4 py-2 text-center text-sm font-medium text-warning">
-      Prototype. Not yet open to the public. Do not submit real reports.
+    <div className="border-b border-warning bg-warning-soft px-4 py-1.5 text-center text-sm font-medium text-warning">
+      <span className="sm:hidden">Prototype. Do not submit real reports.</span>
+      <span className="hidden sm:inline">Prototype. Not yet open to the public. Do not submit real reports.</span>
     </div>
   );
 }

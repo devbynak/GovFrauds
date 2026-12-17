@@ -1,18 +1,21 @@
 import Link from 'next/link';
-import { brand } from '@/lib/brand';
 import { buttonClasses } from '@/components/ui/Button';
+import { PageHeader } from '@/components/site/PageHeader';
+import { brand } from '@/lib/brand';
+import { metaFor } from '@/lib/seo';
 
-/** Placeholder until the Phase C home redesign. Shows only the one promise and the design system link. */
+export const metadata = metaFor('/', { title: `${brand.name} | ${brand.tagline}`, absoluteTitle: true });
+
+/** Placeholder until the Phase C home redesign. */
 export default function Home() {
   return (
-    <section className="max-w-2xl">
-      <h1 className="font-serif text-4xl font-semibold text-ink md:text-5xl">{brand.tagline}</h1>
-      <p className="mt-4 text-lg text-muted">
-        Home page redesign arrives in Phase C. Reports are allegations, not findings.
+    <>
+      <PageHeader title={brand.tagline} lead="No name. No login. No tracking. Reports are allegations, not findings." />
+      <p className="flex flex-wrap gap-3">
+        <Link href="/report" className={buttonClasses('primary', 'lg')}>Report anonymously</Link>
+        <Link href="/how-it-works" className={buttonClasses('secondary', 'lg')}>How it works</Link>
       </p>
-      <p className="mt-6">
-        <Link href="/styleguide" className={buttonClasses('secondary')}>View the design system</Link>
-      </p>
-    </section>
+      <p className="mt-6 text-sm text-muted">The full home page is built in Phase C.</p>
+    </>
   );
 }

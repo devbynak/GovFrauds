@@ -6,8 +6,8 @@ import { Icon } from './Icon';
 type Mode = 'system' | 'light' | 'dark';
 
 /**
- * Switches theme for this page view only. It is deliberately NOT saved to localStorage or a
- * cookie (CLAUDE.md rule 1: nothing stored on public pages). The default follows the OS setting.
+ * Switches theme for this page view only. It is deliberately never saved anywhere in the
+ * browser (CLAUDE.md rule 1: nothing stored on public pages). The default follows the OS setting.
  */
 export function ThemeToggle() {
   const [mode, setMode] = useState<Mode>('system');
