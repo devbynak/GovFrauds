@@ -2,6 +2,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { toCsv } from '@/lib/csv';
+import { renderBarChartPng } from '@/lib/chartPng';
 import type { ChartPattern } from '@/lib/theme';
 import { SampleDataLabel } from './Badge';
 import { Button } from './Button';
@@ -46,11 +47,13 @@ export interface ChartFrameProps {
   /** Source or method line. */
   source?: string;
   csv?: { headers: string[]; rows: (string | number)[][]; filename: string };
+  /** Adds a PNG download drawn from these rows. */
+  png?: { rows: { label: string; value: number }[]; filename: string };
   children: ReactNode;
 }
 
 /** Wraps any chart in a figure with caption, summary, sample label, watermark and CSV download. */
-export function ChartFrame({ title, summary, sample, source, csv, children }: ChartFrameProps) {
+export function ChartFrame({ title, summary, sample, source, csv, png, children }: ChartFrameProps) {
   const sumId = useId();
   const download = () => {
     if (!csv) return;
@@ -60,6 +63,14 @@ export function ChartFrame({ title, summary, sample, source, csv, children }: Ch
     a.href = url;
     a.download = csv.filename;
     a.click();
+    URL.revokeObjectURL(url);
+  };
+  const downloadPng = async () => {
+    if (!png) return;
+    const blob = await renderBarChartPng({ title, rows: png.rows, sample: Boolean(sample), source: source ?? '' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = png.filename; a.click();
     URL.revokeObjectURL(url);
   };
   return (
@@ -81,11 +92,10 @@ export function ChartFrame({ title, summary, sample, source, csv, children }: Ch
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>{source}</span>
-        {csv ? (
-          <Button variant="ghost" onClick={download} className="min-h-tap text-xs">
-            <Icon name="download" size={16} /> Download CSV
-          </Button>
-        ) : null}
+        <span className="flex gap-1">
+          {png ? <Button variant="ghost" onClick={() => void downloadPng()} className="min-h-tap text-xs"><Icon name="download" size={16} /> PNG</Button> : null}
+          {csv ? <Button variant="ghost" onClick={download} className="min-h-tap text-xs"><Icon name="download" size={16} /> CSV</Button> : null}
+        </span>
       </div>
     </figure>
   );

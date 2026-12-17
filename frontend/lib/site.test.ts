@@ -22,8 +22,9 @@ afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 describe('route registry', () => {
   it('has a page file for every registered route', () => {
     for (const r of routes) {
-      const file = join(root, 'app', r.path === '/' ? '' : r.path, 'page.tsx');
-      expect(existsSync(file), r.path).toBe(true);
+      const rel = r.path === '/' ? '' : r.path;
+      const found = ['(site)', '(desk)'].some((g) => existsSync(join(root, 'app', g, rel, 'page.tsx')));
+      expect(found, r.path).toBe(true);
     }
   });
   it('has unique paths and titles, and sensible descriptions', () => {

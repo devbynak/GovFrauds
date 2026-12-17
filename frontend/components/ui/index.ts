@@ -20,3 +20,4 @@ export * from './Textarea';
 export * from './ThemeToggle';
 export * from './Toast';
 export * from './Tooltip';
+export * from './RadioGroup';

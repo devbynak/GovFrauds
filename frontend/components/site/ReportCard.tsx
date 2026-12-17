@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Badge, SampleDataLabel, SeverityBadge } from '@/components/ui';
 import { Card, CardBody, CardTitle } from '@/components/ui/Card';
-import { demoData } from '@/lib/config';
 import { officeBySlug } from '@/lib/offices';
 import { regionBySlug } from '@/lib/geo';
 import type { SampleReport } from '@/lib/sample';
@@ -9,13 +8,14 @@ import type { SampleReport } from '@/lib/sample';
 export const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export function ReportCard({ report }: { report: SampleReport }) {
+/** `sample` comes from the server (DEMO_DATA is not visible in the browser bundle). */
+export function ReportCard({ report, sample }: { report: SampleReport; sample: boolean }) {
   const state = regionBySlug(report.stateSlug)?.name;
   const office = officeBySlug(report.officeSlug)?.name;
   return (
     <Card>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {demoData ? <SampleDataLabel /> : null}
+        {sample ? <SampleDataLabel /> : null}
         <Badge tone="warning">Allegation, not verified</Badge>
         <SeverityBadge level={report.severity} />
       </div>

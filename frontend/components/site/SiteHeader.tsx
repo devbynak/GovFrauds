@@ -17,7 +17,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   const current = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <div className="mx-auto flex max-w-container items-center justify-between gap-3 px-4 py-2 md:px-6">
         <Link href="/" aria-label={`${brand.name} home`} className="rounded-md no-underline">
           <Logo />
