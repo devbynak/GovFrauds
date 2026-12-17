@@ -1,0 +1,12 @@
+app = "REPLACE-ME-api"
+primary_region = "bom"
+[build]
+[env]
+  PORT = "8080"
+  INTAKE_PAUSED = "true"
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  min_machines_running = 1
+# Do not enable request logging at the proxy for /api/reports. See docs/DEPLOY.md.
