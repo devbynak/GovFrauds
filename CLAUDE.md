@@ -45,7 +45,7 @@ Working notes for this repository. Keep this file current as phases land.
 - Phases E to H: docs and config only (threat model, deploy, launch, incident and takedown, partners, safety card, CI workflow, fly.toml). NOT built: next-intl translations, Playwright E2E, visual regression, axe runs, Lighthouse, Postgres store, real deployment, onion mirror. See `docs/LAUNCH.md` for the open list.
 - Note: the brief described an existing app with `frontend/components` and `frontend/lib`. The repository only held a bare scaffold, so everything is built from scratch and there was no dossier illustration to remove.
 - Decision 1 (confirmed): submission time stays at day precision. Review age is counted in whole days. No 72-hour timers.
-- Open decision 2: hosting request logs and backup retention versus rules 2 and "raw text deleted on decision".
+- Decision 2 (confirmed): platform access logs off for public routes, shortest backup retention. Steps in `docs/DEPLOY.md`. Still to verify on real hosts after deploy.
 
 ## Commands
 
