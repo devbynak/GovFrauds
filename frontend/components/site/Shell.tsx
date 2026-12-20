@@ -17,7 +17,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <PrototypeBanner />
       <SampleBanner />
       <SiteHeader items={headerItems} />
-      <main id="main" tabIndex={-1} className="mx-auto max-w-container px-4 py-8 outline-none md:px-6 md:py-12">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-container overflow-x-clip px-4 py-8 outline-none md:px-6 md:py-12">
         {children}
       </main>
       <SiteFooter />
