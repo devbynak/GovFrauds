@@ -17,5 +17,14 @@ export function loadConfig(env = process.env) {
     authSecret: env.AUTH_SECRET || '',
     databaseUrl: env.DATABASE_URL || '',
     seed: env.SEED === 'true',
+    production: env.NODE_ENV === 'production',
+    dataKey: env.DATA_KEY || '', // 32 bytes, base64. Encrypts raw text and TOTP secrets at rest.
+    storageDir: env.STORAGE_DIR || './.private-files',
+    avMode: env.AV_MODE || (env.CLAMD_HOST ? 'clamd' : 'off'),
+    clamdHost: env.CLAMD_HOST || '127.0.0.1',
+    clamdPort: Number(env.CLAMD_PORT) || 3310,
+    powBits: env.POW_BITS === undefined ? 14 : Number(env.POW_BITS), // cookie free bot cost, 0 turns it off
+    maxAssigned: Number(env.MAX_ASSIGNED_PER_REVIEWER) || 10,
+    apiPerMinute: Number(env.API_KEY_PER_MINUTE) || 60,
   };
 }
